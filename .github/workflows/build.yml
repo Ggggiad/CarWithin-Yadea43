@@ -1,0 +1,18 @@
+name: Build CarWithin IPA
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          xcodebuild -scheme CarWithin -configuration Release -archivePath CarWithin.xcarchive archive
+          xcodebuild -exportArchive -archivePath CarWithin.xcarchive -exportOptionsPlist export.plist -exportPath ./Output
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: CarWithin-Yadea43
+          path: Output/*.ipa 

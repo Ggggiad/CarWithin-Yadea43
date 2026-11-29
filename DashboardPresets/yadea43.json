@@ -1,0 +1,10 @@
+{
+  "name": "雅迪迪旺旺4.3寸",
+  "width": 800,
+  "height": 480,
+  "fps": 20,
+  "bitrate": 1500000,
+  "codec": "h264",
+  "aspectMode": "fit",
+  "scale": 1.0
+}
